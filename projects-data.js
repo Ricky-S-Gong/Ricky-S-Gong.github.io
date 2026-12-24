@@ -559,8 +559,8 @@ window.projectCatalog = {
         { label: "Talk", href: "https://drive.google.com/file/d/14AqUvIGXAQ9Np_EB-n-7bZ4m_JyQX1ds/view" },
       ],
       detailSummary:
-        "Course research by Ricky Gong, Eric Gu, Allan Meng, and Jerry Li.",
-      detailSummaryZh: "课程研究项目，作者为 Ricky Gong、Eric Gu、Allan Meng 和 Jerry Li。",
+        "Ricky Gong, Eric Gu, Allan Meng, and Jerry Li",
+      detailSummaryZh: "Ricky Gong、Eric Gu、Allan Meng、Jerry Li",
       detailType: "course-research",
       detailSections: {
         whyItMatters:
@@ -577,7 +577,7 @@ window.projectCatalog = {
               <a href="./project-resources/before-the-answer/routing-teaser.png?v=20261224-project-gallery-0085" target="_blank" rel="noreferrer">
                 <img src="./project-resources/before-the-answer/routing-teaser.png?v=20261224-project-gallery-0085" width="920" height="890" alt="A Gemma 3 failure probe reads raw or sparse prompt features and routes a serving-size problem to the 4B model, which answers 48 grams instead of 0.8 grams.">
               </a>
-              <figcaption>Figure 1 from the course report. On this GSM8K example, the raw probe escalates a unit-conversion problem to 4B.</figcaption>
+              <figcaption>The probe flags a GSM8K unit-conversion problem and routes it to 4B. The larger model answers correctly with 48 grams.</figcaption>
             </figure>
           </div>`,
         dataAndSetup:
@@ -628,8 +628,7 @@ window.projectCatalog = {
         decisionTakeaway:
           `<p>Prompt activations provide a practical signal for allocating inference across a small and a large model. Raw states are strong predictors, while task-tuned sparse features offer a complementary representation for thresholded prediction and behavior-focused experiments. The results support further investigation of sparse feature interventions and adaptive routing budgets.</p>`,
         limitations:
-          `<p>The findings are limited to one Gemma model pair and English math word problems. Earlier test rankings informed two routing candidates. Fixed development thresholds can exceed the target call budget and transfer unevenly across datasets. The timing experiment covers only 48 batch-one requests on a single A100. Ablation uses one tuned SAE, one layer, one token position, and automated behavior judgments, with few paired changes in error status. Further validation across models, datasets, and independently selected intervention groups would strengthen the evidence.</p>
-          <p>See the <a href='https://drive.google.com/file/d/1POuHyX0O67JKpOokRXyNmj8jdwJ4W3y5/view' target='_blank' rel='noreferrer'>Final CIS 5300 course report</a> for Tables 2–7 and Appendices C–E.</p>`,
+          `<p>The findings are limited to one Gemma model pair and English math word problems. Earlier test rankings informed two routing candidates. Fixed development thresholds can exceed the target call budget and transfer unevenly across datasets. The timing experiment covers only 48 batch-one requests on a single A100. Ablation uses one tuned SAE, one layer, one token position, and automated behavior judgments, with few paired changes in error status. Further validation across models, datasets, and independently selected intervention groups would strengthen the evidence.</p>`,
       },
       detailSectionsZh: {
         whyItMatters:
@@ -646,7 +645,7 @@ window.projectCatalog = {
               <a href="./project-resources/before-the-answer/routing-teaser.png?v=20261224-project-gallery-0085" target="_blank" rel="noreferrer">
                 <img src="./project-resources/before-the-answer/routing-teaser.png?v=20261224-project-gallery-0085" width="920" height="890" alt="Gemma 3 的失败探针读取原始激活或稀疏特征，并将一道单位换算题转给 4B 模型。1B 回答 0.8 克，4B 给出正确答案 48 克。">
               </a>
-              <figcaption>课程报告图 1。原始激活探针将一道 GSM8K 单位换算题转给 4B 模型，答案从 0.8 克纠正为 48 克。</figcaption>
+              <figcaption>探针识别出一道高风险的 GSM8K 单位换算题，并转给 4B 模型，得到正确答案 48 克。</figcaption>
             </figure>
           </div>`,
         dataAndSetup:
@@ -697,8 +696,7 @@ window.projectCatalog = {
         decisionTakeaway:
           `<p>提示词激活可以为大小模型之间的推理分配提供信号。原始激活对失败风险有较强的预测能力，任务微调后的稀疏特征则可用于基于阈值的分类和针对具体错误的干预实验。</p>`,
         limitations:
-          `<p>研究仅涵盖一对 Gemma 模型和英文数学应用题。其中两个路由候选参考了早期测试集排名。在数据分布变化时，固定阈值可能超出目标调用预算。计时实验仅在单张 A100 上以批大小 1 运行 48 次请求。消融仅涉及一个微调后的 SAE、一层和一个 token 位置。错误标签来自自动评审，实际改变错误状态的配对样本较少。</p>
-          <p>详见<a href='https://drive.google.com/file/d/1POuHyX0O67JKpOokRXyNmj8jdwJ4W3y5/view' target='_blank' rel='noreferrer'>CIS 5300 最终课程报告</a>的表 2–7 和附录 C–E。</p>`,
+          `<p>研究仅涵盖一对 Gemma 模型和英文数学应用题。其中两个路由候选参考了早期测试集排名。在数据分布变化时，固定阈值可能超出目标调用预算。计时实验仅在单张 A100 上以批大小 1 运行 48 次请求。消融仅涉及一个微调后的 SAE、一层和一个 token 位置。错误标签来自自动评审，实际改变错误状态的配对样本较少。</p>`,
       },
     },
     {
