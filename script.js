@@ -432,7 +432,7 @@ const siteChrome = {
   },
 };
 
-const assetVersion = "20261224-amazon-project-order-0086";
+const assetVersion = "20261224-project-talk-0087";
 const projectCatalog = window.projectCatalog || { categories: [], projects: [] };
 const realProjectCovers = {
   "sar-cosmos-lab": {

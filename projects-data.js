@@ -556,7 +556,7 @@ window.projectCatalog = {
         { label: "GitHub", href: "https://github.com/Ricky-S-Gong/cis5300-term-project" },
         { label: "Final Report", href: "https://drive.google.com/file/d/1POuHyX0O67JKpOokRXyNmj8jdwJ4W3y5/view" },
         { label: "Slides", href: "https://drive.google.com/file/d/1jCg4f8OVemn82ZD3t04rOnkbA8JBPV7-/view" },
-        { label: "Materials & Talk", href: "https://drive.google.com/drive/folders/11LK-dNbSd-UErIWMU8HXHO2jRGrvTGkS" },
+        { label: "Talk", href: "https://drive.google.com/file/d/14AqUvIGXAQ9Np_EB-n-7bZ4m_JyQX1ds/view" },
       ],
       detailSummary:
         "Course research by Ricky Gong, Eric Gu, Allan Meng, and Jerry Li.",
