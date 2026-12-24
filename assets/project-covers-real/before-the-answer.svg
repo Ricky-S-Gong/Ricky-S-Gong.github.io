@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10263c"/><stop offset="1" stop-color="#08111f"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#78c7ef"/></marker>
+  </defs>
+  <rect width="1600" height="900" fill="#08111f"/>
+  <rect x="40" y="40" width="1520" height="820" rx="32" fill="url(#bg)" stroke="#28465d"/>
+  <g font-family="Avenir Next, Segoe UI, sans-serif" fill="#deefff" text-anchor="middle">
+    <g fill="#10283e" stroke="#477b9a" stroke-width="3">
+      <rect x="110" y="300" width="280" height="220" rx="24"/>
+      <rect x="490" y="300" width="280" height="220" rx="24"/>
+      <rect x="870" y="300" width="260" height="220" rx="24"/>
+      <rect x="1240" y="200" width="250" height="140" rx="24"/>
+      <rect x="1240" y="480" width="250" height="140" rx="24"/>
+    </g>
+    <g stroke="#78c7ef" stroke-width="6" fill="none" marker-end="url(#arrow)">
+      <path d="M390 410H480"/><path d="M770 410H860"/><path d="M1130 410H1180V270H1230"/><path d="M1130 410H1180V550H1230"/>
+    </g>
+    <g font-size="34" font-weight="600"><text x="250" y="374">Gemma 3 1B</text><text x="630" y="374">Layer 13</text><text x="1000" y="374">Failure risk</text><text x="1365" y="283">1B answer</text><text x="1365" y="563">4B answer</text></g>
+    <g font-size="25" fill="#9fc5dc"><text x="250" y="486">Prompt prefill</text><text x="630" y="486">Raw / SAE</text><text x="1000" y="486">Selective router</text></g>
+    <g fill="#56d7c8"><rect x="556" y="410" width="17" height="30" rx="3"/><rect x="581" y="400" width="17" height="40" rx="3" opacity=".5"/><rect x="606" y="425" width="17" height="15" rx="3"/><rect x="631" y="397" width="17" height="43" rx="3"/><rect x="656" y="415" width="17" height="25" rx="3" opacity=".5"/><rect x="681" y="405" width="17" height="35" rx="3"/></g>
+    <text x="800" y="720" font-size="46" font-weight="700" fill="#68dfc9">75.77% GSM8K accuracy</text>
+    <text x="800" y="770" font-size="29" fill="#b4ccde">31.68% escalated to 4B · Raw Last MLP</text>
+  </g>
+</svg>

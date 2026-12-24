@@ -580,6 +580,69 @@ window.projectCatalog = {
       },
     },
     {
+      slug: "before-the-answer",
+      title: "Before the Answer: What Prompt Activations Reveal About Math Reasoning Failures",
+      subtitle: "CIS 5300 Natural Language Processing · University of Pennsylvania · Fall 2026",
+      topic: "LLM Interpretability and Routing",
+      primaryCategory: "NLP & Large Language Model",
+      displayCategories: ["NLP & Large Language Model"],
+      tags: ["LLM", "Interpretability", "SAE", "Model Routing", "Ablation"],
+      status: "Completed",
+      yearLabel: "2026",
+      coverLabel: "Prompt Activation Probing",
+      miniDescription:
+        "Uses Gemma 3 prompt activations to predict math reasoning failures, route difficult questions to a larger model, and investigate behavior-specific sparse features.",
+      resources: [
+        { label: "GitHub", href: "https://github.com/Ricky-S-Gong/cis5300-term-project" },
+        { label: "Final Report", href: "https://drive.google.com/file/d/1POuHyX0O67JKpOokRXyNmj8jdwJ4W3y5/view" },
+        { label: "Slides", href: "https://drive.google.com/file/d/1jCg4f8OVemn82ZD3t04rOnkbA8JBPV7-/view" },
+        { label: "Materials & Talk", href: "https://drive.google.com/drive/folders/11LK-dNbSd-UErIWMU8HXHO2jRGrvTGkS" },
+      ],
+      detailSummary:
+        "A team research project by Ricky Gong, Eric Gu, Allan Meng, and Jerry Li for CIS 5300 (Fall 2026). We investigate whether Gemma 3 internal states can anticipate mathematical reasoning failures before generation, support selective routing, and reveal features associated with specific mistakes.",
+      detailType: "course-research",
+      detailSections: {
+        whyItMatters:
+          `<p>Math word problems require models to translate linguistic relationships into calculations. A failure-aware inference system can use information available during prompt processing to decide which questions warrant a larger model. The project also asks whether sparse internal features can help explain recurring reasoning mistakes.</p>
+          <p>Given a question, predict whether Gemma 3 1B IT will produce an incorrect or unparseable final numerical answer, using only the activations available during prefill. The study compares predictive representations, evaluates selective escalation to Gemma 3 4B IT, and intervenes on feature groups associated with two specific reasoning errors.</p>`,
+        dataAndSetup:
+          `<p>GSM8K is divided into 6,726 training, 747 development, and 1,319 official test questions, with normalized duplicates checked across splits. The 1B model fails on 38.82% of test questions under greedy decoding with a 2,048-token limit. The 1,000-question SVAMP dataset provides a transfer evaluation. Probe results and offline routing results are averaged across five seeds.</p>`,
+        methodDesign:
+          `<h3>Prompt-only failure probes</h3>
+          <p>Extract the 1,152-dimensional residual state after block 13 of Gemma 3 1B IT and compare it with features from a 16,384-latent Gemma Scope 2 JumpReLU sparse autoencoder (SAE). Evaluate logistic, MLP and LSTM heads using the final token, the mean of up to 32 prompt tokens, or the ordered final 32 tokens. Compare frozen SAE features with features jointly tuned using normalized reconstruction error and class-balanced binary cross-entropy, while keeping Gemma frozen.</p>
+          <h3>Selective model routing</h3>
+          <p>Set failure-score cutoffs on the development set for target escalation rates of 10%, 25%, and 50%. During prefill, continue with 1B and reuse its KV cache when the score is below the cutoff, or pass the question to 4B otherwise. Offline evaluation replays saved greedy completions and compares against random routing at matched 4B call counts.</p>
+          <h3>Behavior-specific joint ablation</h3>
+          <p>Identify wrong-referent errors (using the wrong comparison quantity) and omitted-multiplier errors (missing a required per-unit factor). Rank tuned SAE latents by their activation-frequency gap between eligible training solutions with and without each behavior. Lock the top 10, 20, and 30 features, then zero each group at the final prompt token and compare generated solutions with full SAE reconstruction. A condition-blind automated judge scores target errors and a numeric parser checks answer accuracy.</p>`,
+        evaluation:
+          `<h3>Failure prediction</h3>
+          <p>Raw activations achieve the highest test AUROC in all matched head and token-window comparisons. Task tuning improves SAE AUROC in four of five settings by point estimate. The raw final-token MLP reaches 0.7788 AUROC, while the tuned SAE final-token logistic probe leads thresholded classification accuracy at 71.98% (AUROC 0.7712). The majority baseline achieves 61.18% classification accuracy.</p>
+          <h3>GSM8K routing</h3>
+          <p>At the primary 25% development target, actual test call rates range from 29.40% to 31.68%. All three routers improve on random routing at matched call counts.</p>
+          <table>
+            <thead>
+              <tr><th>Policy</th><th>4B calls</th><th>Answer accuracy</th><th>Gain vs. random (pp)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1B only</td><td>0.00%</td><td>61.18%</td><td>—</td></tr>
+              <tr><td>Raw Mean32 MLP</td><td>30.40%</td><td>75.18%</td><td>+5.19</td></tr>
+              <tr><td>Raw Last MLP</td><td>31.68%</td><td>75.77%</td><td>+5.41</td></tr>
+              <tr><td>Tuned SAE Last logistic</td><td>29.40%</td><td>75.39%</td><td>+5.78</td></tr>
+            </tbody>
+          </table>
+          <p>The Raw Last MLP gains 14.59 percentage points over 1B alone, with a 95% paired bootstrap confidence interval of [12.60, 16.62] percentage points. On a 48-question online A100 timing experiment, its mean latency falls from 15.96 s to 10.19 s, and p95 from 54.70 s to 25.49 s, while median latency rises slightly.</p>
+          <h3>Transfer to SVAMP</h3>
+          <p>With the same frozen probes and thresholds, escalation falls to 1.74–4.66% and answer accuracy rises from 70.70% to 71.34–71.94%. Gains over matched random routing at the primary target are inconclusive.</p>
+          <h3>Joint ablation</h3>
+          <p>Zeroing the top 20 features yields the largest observed reductions in the target errors, 0.49 percentage points for wrong referents and 0.87 for omitted multipliers. Top-30 ablations yield the largest overall answer-accuracy gains for each behavior, 1.36 and 0.91 percentage points respectively. Individual solutions show repaired reference choices and restored multipliers, but aggregate effects on the targeted errors remain inconclusive.</p>`,
+        decisionTakeaway:
+          `<p>Prompt activations provide a practical signal for allocating inference across a small and a large model. Raw states are strong predictors, while task-tuned sparse features offer a complementary representation for thresholded prediction and behavior-focused experiments. The results support further investigation of sparse feature interventions and adaptive routing budgets.</p>`,
+        limitations:
+          `<p>The findings are limited to one Gemma model pair and English math word problems. Earlier test rankings informed two routing candidates. Fixed development thresholds can exceed the target call budget and transfer unevenly across datasets. The timing experiment covers only 48 batch-one requests on a single A100. Ablation uses one tuned SAE, one layer, one token position, and automated behavior judgments, with few paired changes in error status. Further validation across models, datasets, and independently selected intervention groups would strengthen the evidence.</p>
+          <p>See the <a href='https://drive.google.com/file/d/1POuHyX0O67JKpOokRXyNmj8jdwJ4W3y5/view' target='_blank' rel='noreferrer'>Final CIS 5300 course report</a> for Tables 2–7 and Appendices C–E.</p>`,
+      },
+    },
+    {
       slug: "trustworthy-rl-llm-reasoning",
       title: "Failure-Aware Reasoning for ARC Tasks",
       subtitle: "ARC Reasoning & Refusal Alignment",

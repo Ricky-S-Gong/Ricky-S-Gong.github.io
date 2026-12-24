@@ -432,7 +432,7 @@ const siteChrome = {
   },
 };
 
-const assetVersion = "20261124-home-footer-offset-0083";
+const assetVersion = "20261224-before-the-answer-0084";
 const projectCatalog = window.projectCatalog || { categories: [], projects: [] };
 const realProjectCovers = {
   "sar-cosmos-lab": {
@@ -492,6 +492,11 @@ const realProjectCovers = {
     position: "center 54%",
     overlay: "linear-gradient(180deg, rgba(4, 13, 24, 0.03), rgba(4, 13, 24, 0.16))",
     textTone: "dark",
+  },
+  "before-the-answer": {
+    src: "./assets/project-covers-real/before-the-answer.svg",
+    position: "center center",
+    textTone: "light",
   },
   "trustworthy-rl-llm-reasoning": {
     src: "./assets/project-covers-real/trustworthy-rl-llm-reasoning.svg",
