@@ -560,6 +560,7 @@ window.projectCatalog = {
       ],
       detailSummary:
         "Course research by Ricky Gong, Eric Gu, Allan Meng, and Jerry Li.",
+      detailSummaryZh: "课程研究项目，作者为 Ricky Gong、Eric Gu、Allan Meng 和 Jerry Li。",
       detailType: "course-research",
       detailSections: {
         whyItMatters:
@@ -629,6 +630,75 @@ window.projectCatalog = {
         limitations:
           `<p>The findings are limited to one Gemma model pair and English math word problems. Earlier test rankings informed two routing candidates. Fixed development thresholds can exceed the target call budget and transfer unevenly across datasets. The timing experiment covers only 48 batch-one requests on a single A100. Ablation uses one tuned SAE, one layer, one token position, and automated behavior judgments, with few paired changes in error status. Further validation across models, datasets, and independently selected intervention groups would strengthen the evidence.</p>
           <p>See the <a href='https://drive.google.com/file/d/1POuHyX0O67JKpOokRXyNmj8jdwJ4W3y5/view' target='_blank' rel='noreferrer'>Final CIS 5300 course report</a> for Tables 2–7 and Appendices C–E.</p>`,
+      },
+      detailSectionsZh: {
+        whyItMatters:
+          `<div class="research-lead">
+            <div class="research-lead-copy">
+              <p>Gemma 3 能否在生成第一个答案 token 之前，判断自己可能做错一道数学题？我们利用 1B 模型处理提示词时的激活预测失败风险，并据此决定是否将题目交给 4B 模型。</p>
+              <dl class="research-metrics">
+                <div><dt>GSM8K 答题准确率</dt><dd>75.77%</dd></div>
+                <div><dt>调用 4B 的题目比例</dt><dd>31.68%</dd></div>
+              </dl>
+              <p class="research-note">Raw Last MLP 的开发集目标调用率为 25%。仅使用 1B 模型时，答题准确率为 61.18%。</p>
+            </div>
+            <figure class="detail-figure project-routing-teaser">
+              <a href="./project-resources/before-the-answer/routing-teaser.png?v=20261224-project-gallery-0085" target="_blank" rel="noreferrer">
+                <img src="./project-resources/before-the-answer/routing-teaser.png?v=20261224-project-gallery-0085" width="920" height="890" alt="Gemma 3 的失败探针读取原始激活或稀疏特征，并将一道单位换算题转给 4B 模型。1B 回答 0.8 克，4B 给出正确答案 48 克。">
+              </a>
+              <figcaption>课程报告图 1。原始激活探针将一道 GSM8K 单位换算题转给 4B 模型，答案从 0.8 克纠正为 48 克。</figcaption>
+            </figure>
+          </div>`,
+        dataAndSetup:
+          `<p>GSM8K 包含 6,726 道训练题、747 道开发题和 1,319 道官方测试题。我们检查了不同数据划分中标准化后的重复题目。在贪婪解码和 2,048 token 上限下，1B 模型在测试集上的失败率为 38.82%，错误答案与无法解析的答案均计为失败。我们使用 1,000 道 SVAMP 题目评估跨数据集迁移。探针与离线路由结果均取五个随机种子的平均值。</p>`,
+        methodDesign:
+          `<h3>基于提示词激活的失败预测</h3>
+          <p>从 Gemma 3 1B IT 的第 13 个模块后提取 1,152 维残差激活，并与 Gemma Scope 2 中包含 16,384 个潜变量的 JumpReLU 稀疏自编码器（SAE）特征对比。使用逻辑回归、MLP 和 LSTM 探针，比较末尾单个 token、至多 32 个 token 的平均值，以及末尾 32 个 token 的有序序列。Gemma 参数保持冻结。SAE 分别以冻结和联合微调两种方式评估，微调目标结合归一化重构误差和类别平衡的二元交叉熵。</p>
+          <h3>选择性模型路由</h3>
+          <p>在开发集上为 10%、25% 和 50% 的目标调用率设置风险阈值。提示词预填充后，风险低于阈值时，1B 模型复用 KV 缓存继续生成，否则将题目交给 4B 模型。离线评估复用预先保存的贪婪解码结果，并与 4B 调用次数相同的随机路由对比。</p>
+          <h3>针对特定错误的联合消融</h3>
+          <p>我们关注两类错误，即用错比较对象或数量的指代错误，以及漏乘每单位对应数量的错误。对每种行为，按微调后 SAE 特征在出现与未出现该错误的合格训练样本中的激活频率差排序。在测试时，分别将末尾提示 token 上排名前 10、20、30 的特征同时置零，并与完整 SAE 重构条件下生成的解答比较。自动评审在不知道实验条件的情况下标注目标错误，数值解析器核对最终答案。</p>`,
+        evaluation:
+          `<h3>失败预测</h3>
+          <p>在探针架构和 token 窗口匹配的各组对比中，原始激活的测试 AUROC 均最高。在五种设置中，微调使四种 SAE 探针的 AUROC 点估计提高。基于末尾 token 原始激活的 MLP 达到 0.7788 AUROC。微调 SAE 的末尾 token 逻辑回归探针在开发集选定的阈值下，分类准确率最高，为 71.98%，其 AUROC 为 0.7712。多数类基线的分类准确率为 61.18%。</p>
+          <h3>GSM8K 路由</h3>
+          <p>在主要的 25% 开发集目标下，测试集实际调用 4B 的比例为 29.40% 至 31.68%。在 4B 调用次数相同的条件下，三种路由策略的答题准确率均高于随机路由。</p>
+          <figure class="research-chart">
+            <figcaption>GSM8K 测试集答题准确率</figcaption>
+            <ul>
+              <li><span>仅用 1B</span><span class="research-bar" style="--value: 61.18%" aria-hidden="true"></span><strong>61.18%</strong></li>
+              <li><span>Raw Mean32 MLP</span><span class="research-bar" style="--value: 75.18%" aria-hidden="true"></span><strong>75.18%</strong></li>
+              <li class="research-chart-best"><span>Raw Last MLP</span><span class="research-bar" style="--value: 75.77%" aria-hidden="true"></span><strong>75.77%</strong></li>
+              <li><span>微调 SAE 末位</span><span class="research-bar" style="--value: 75.39%" aria-hidden="true"></span><strong>75.39%</strong></li>
+            </ul>
+            <div class="research-chart-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          </figure>
+          <details class="research-result-details">
+            <summary>查看 4B 调用率及相对随机路由的提升</summary>
+            <div class="research-result-table" tabindex="0" role="region" aria-label="GSM8K 路由结果">
+              <table>
+                <thead>
+                  <tr><th scope="col">策略</th><th scope="col">4B 调用率</th><th scope="col">答题准确率</th><th scope="col">相对随机路由提升（百分点）</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>仅用 1B</td><td>0.00%</td><td>61.18%</td><td>—</td></tr>
+                  <tr><td>Raw Mean32 MLP</td><td>30.40%</td><td>75.18%</td><td>+5.19</td></tr>
+                  <tr><td>Raw Last MLP</td><td>31.68%</td><td>75.77%</td><td>+5.41</td></tr>
+                  <tr><td>微调 SAE 末位逻辑回归</td><td>29.40%</td><td>75.39%</td><td>+5.78</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p>与仅使用 1B 相比，Raw Last MLP 的答题准确率提高了 14.59 个百分点，配对自助法估计的 95% 置信区间为 [12.60, 16.62] 个百分点。在单张 A100 上对 48 道题进行在线计时，平均延迟由 15.96 秒降至 10.19 秒，第 95 百分位延迟由 54.70 秒降至 25.49 秒，中位延迟略有上升。</p>
+          <h3>迁移至 SVAMP</h3>
+          <p>沿用冻结的探针和阈值后，调用 4B 的比例降至 1.74% 至 4.66%，答题准确率从 70.70% 提升至 71.34% 至 71.94%。在主要目标下，相较于同等调用次数的随机路由，优势尚无定论。</p>
+          <h3>联合消融</h3>
+          <p>置零前 20 个特征时，观察到的两类目标错误降幅最大，指代错误下降 0.49 个百分点，遗漏乘数下降 0.87 个百分点。置零前 30 个特征时，两个实验的整体答题准确率增幅最大，分别为 1.36 和 0.91 个百分点。个别解答中可以看到指代和乘数得到纠正，消融对目标错误的总体影响仍无定论。</p>`,
+        decisionTakeaway:
+          `<p>提示词激活可以为大小模型之间的推理分配提供信号。原始激活对失败风险有较强的预测能力，任务微调后的稀疏特征则可用于基于阈值的分类和针对具体错误的干预实验。</p>`,
+        limitations:
+          `<p>研究仅涵盖一对 Gemma 模型和英文数学应用题。其中两个路由候选参考了早期测试集排名。在数据分布变化时，固定阈值可能超出目标调用预算。计时实验仅在单张 A100 上以批大小 1 运行 48 次请求。消融仅涉及一个微调后的 SAE、一层和一个 token 位置。错误标签来自自动评审，实际改变错误状态的配对样本较少。</p>
+          <p>详见<a href='https://drive.google.com/file/d/1POuHyX0O67JKpOokRXyNmj8jdwJ4W3y5/view' target='_blank' rel='noreferrer'>CIS 5300 最终课程报告</a>的表 2–7 和附录 C–E。</p>`,
       },
     },
     {
@@ -920,6 +990,15 @@ const projectTranslationsZh = {
     miniDescription: "结合 hybrid retrieval RAG、模型微调和结构化 JSON 输出，构建自然语言流失分析系统。",
     status: "已完成",
     tags: ["LLM", "RAG", "微调", "流失", "预测建模"],
+  },
+  "before-the-answer": {
+    title: "答案生成之前：提示词激活如何揭示数学推理失败",
+    subtitle: "宾夕法尼亚大学 · CIS 5300 自然语言处理 · 2026 年秋季",
+    primaryCategory: "自然语言处理与大模型",
+    coverLabel: "提示词激活探针",
+    miniDescription: "利用 Gemma 3 的提示词激活预测数学推理失败，将高风险题目路由至更大的模型，并研究与特定错误相关的稀疏特征。",
+    status: "已完成",
+    tags: ["LLM", "可解释性", "SAE", "模型路由", "消融"],
   },
   "trustworthy-rl-llm-reasoning": {
     title: "面向 ARC 任务的失败感知推理",

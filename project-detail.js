@@ -87,6 +87,9 @@ const resourceLabelTranslations = {
   Report: "报告",
   GitHub: "GitHub",
   Presentation: "演示文稿",
+  "Final Report": "最终报告",
+  Slides: "演示幻灯片",
+  Talk: "演讲视频",
 };
 
 const tagTranslations = {
@@ -211,7 +214,7 @@ const standardizedSectionGroups = [
 ];
 
 const buildNarrativeFromSections = (projectData = {}) => {
-  const detailSections = projectData.detailSections || {};
+  const detailSections = getProjectField(projectData, "detailSections") || {};
   return standardizedSectionGroups
     .map(({ title, keys }) => {
       const content = keys.map((key) => detailSections[key] || "").filter(Boolean).join("");
