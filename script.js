@@ -432,7 +432,7 @@ const siteChrome = {
   },
 };
 
-const assetVersion = "20261224-before-the-answer-0084";
+const assetVersion = "20261224-project-gallery-0085";
 const projectCatalog = window.projectCatalog || { categories: [], projects: [] };
 const realProjectCovers = {
   "sar-cosmos-lab": {
@@ -730,6 +730,30 @@ const renderHero = () => {
   );
 };
 
+const projectRowObserver = new ResizeObserver((entries) => {
+  for (const { target } of entries) target.dispatchEvent(new Event("scroll"));
+});
+
+const bindProjectRows = () => {
+  projectRowObserver.disconnect();
+  document.querySelectorAll(".project-scroll-controls").forEach((controls) => {
+    const row = document.getElementById(controls.dataset.projectRow);
+    const [previous, next] = controls.querySelectorAll("button");
+    const update = () => {
+      const end = row.scrollWidth - row.clientWidth;
+      controls.hidden = end <= 1;
+      previous.disabled = row.scrollLeft <= 1;
+      next.disabled = row.scrollLeft >= end - 1;
+    };
+
+    row.addEventListener("scroll", update, { passive: true });
+    previous.addEventListener("click", () => row.scrollBy({ left: -row.clientWidth * 0.8 }));
+    next.addEventListener("click", () => row.scrollBy({ left: row.clientWidth * 0.8 }));
+    projectRowObserver.observe(row);
+    update();
+  });
+};
+
 const renderProjects = () => {
   const projectNav = document.getElementById("projects-nav");
   const projectCategories = document.getElementById("projects-categories");
@@ -758,7 +782,11 @@ const renderProjects = () => {
               </div>
               <p class="section-copy">${getCategoryDescription(category)}</p>
             </div>
-            <div class="project-grid section-tight">
+            <div class="project-scroll-controls" data-project-row="project-row-${category.id}" hidden>
+              <button type="button" aria-label="${getLocale() === "zh" ? "向左滚动项目" : "Scroll projects left"}" aria-controls="project-row-${category.id}">←</button>
+              <button type="button" aria-label="${getLocale() === "zh" ? "向右滚动项目" : "Scroll projects right"}" aria-controls="project-row-${category.id}">→</button>
+            </div>
+            <div class="project-grid" id="project-row-${category.id}" tabindex="0" role="region" aria-label="${getCategoryTitle(category)}">
               ${categoryProjects
                 .map((project) => {
                   const coverAsset = realProjectCovers[project.slug];
@@ -813,6 +841,7 @@ const renderProjects = () => {
       })
       .join("");
   }
+  bindProjectRows();
   bindProjectNav();
 };
 

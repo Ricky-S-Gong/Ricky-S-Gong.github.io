@@ -599,12 +599,26 @@ window.projectCatalog = {
         { label: "Materials & Talk", href: "https://drive.google.com/drive/folders/11LK-dNbSd-UErIWMU8HXHO2jRGrvTGkS" },
       ],
       detailSummary:
-        "A team research project by Ricky Gong, Eric Gu, Allan Meng, and Jerry Li for CIS 5300 (Fall 2026). We investigate whether Gemma 3 internal states can anticipate mathematical reasoning failures before generation, support selective routing, and reveal features associated with specific mistakes.",
+        "Course research by Ricky Gong, Eric Gu, Allan Meng, and Jerry Li.",
       detailType: "course-research",
       detailSections: {
         whyItMatters:
-          `<p>Math word problems require models to translate linguistic relationships into calculations. A failure-aware inference system can use information available during prompt processing to decide which questions warrant a larger model. The project also asks whether sparse internal features can help explain recurring reasoning mistakes.</p>
-          <p>Given a question, predict whether Gemma 3 1B IT will produce an incorrect or unparseable final numerical answer, using only the activations available during prefill. The study compares predictive representations, evaluates selective escalation to Gemma 3 4B IT, and intervenes on feature groups associated with two specific reasoning errors.</p>`,
+          `<div class="research-lead">
+            <div class="research-lead-copy">
+              <p>Can Gemma 3 tell it is likely to miss a math problem before it writes the first answer token? We use the 1B model’s prompt activations to predict failure and decide when to hand the question to the 4B model.</p>
+              <dl class="research-metrics">
+                <div><dt>GSM8K answer accuracy</dt><dd>75.77%</dd></div>
+                <div><dt>Questions routed to 4B</dt><dd>31.68%</dd></div>
+              </dl>
+              <p class="research-note">Raw Last MLP at the 25% development target. The 1B-only baseline answered 61.18% correctly.</p>
+            </div>
+            <figure class="detail-figure project-routing-teaser">
+              <a href="./project-resources/before-the-answer/routing-teaser.png?v=20261224-project-gallery-0085" target="_blank" rel="noreferrer">
+                <img src="./project-resources/before-the-answer/routing-teaser.png?v=20261224-project-gallery-0085" width="920" height="890" alt="A Gemma 3 failure probe reads raw or sparse prompt features and routes a serving-size problem to the 4B model, which answers 48 grams instead of 0.8 grams.">
+              </a>
+              <figcaption>Figure 1 from the course report. On this GSM8K example, the raw probe escalates a unit-conversion problem to 4B.</figcaption>
+            </figure>
+          </div>`,
         dataAndSetup:
           `<p>GSM8K is divided into 6,726 training, 747 development, and 1,319 official test questions, with normalized duplicates checked across splits. The 1B model fails on 38.82% of test questions under greedy decoding with a 2,048-token limit. The 1,000-question SVAMP dataset provides a transfer evaluation. Probe results and offline routing results are averaged across five seeds.</p>`,
         methodDesign:
@@ -619,17 +633,32 @@ window.projectCatalog = {
           <p>Raw activations achieve the highest test AUROC in all matched head and token-window comparisons. Task tuning improves SAE AUROC in four of five settings by point estimate. The raw final-token MLP reaches 0.7788 AUROC, while the tuned SAE final-token logistic probe leads thresholded classification accuracy at 71.98% (AUROC 0.7712). The majority baseline achieves 61.18% classification accuracy.</p>
           <h3>GSM8K routing</h3>
           <p>At the primary 25% development target, actual test call rates range from 29.40% to 31.68%. All three routers improve on random routing at matched call counts.</p>
-          <table>
-            <thead>
-              <tr><th>Policy</th><th>4B calls</th><th>Answer accuracy</th><th>Gain vs. random (pp)</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1B only</td><td>0.00%</td><td>61.18%</td><td>—</td></tr>
-              <tr><td>Raw Mean32 MLP</td><td>30.40%</td><td>75.18%</td><td>+5.19</td></tr>
-              <tr><td>Raw Last MLP</td><td>31.68%</td><td>75.77%</td><td>+5.41</td></tr>
-              <tr><td>Tuned SAE Last logistic</td><td>29.40%</td><td>75.39%</td><td>+5.78</td></tr>
-            </tbody>
-          </table>
+          <figure class="research-chart">
+            <figcaption>GSM8K test answer accuracy</figcaption>
+            <ul>
+              <li><span>1B only</span><span class="research-bar" style="--value: 61.18%" aria-hidden="true"></span><strong>61.18%</strong></li>
+              <li><span>Raw Mean32 MLP</span><span class="research-bar" style="--value: 75.18%" aria-hidden="true"></span><strong>75.18%</strong></li>
+              <li class="research-chart-best"><span>Raw Last MLP</span><span class="research-bar" style="--value: 75.77%" aria-hidden="true"></span><strong>75.77%</strong></li>
+              <li><span>Tuned SAE Last</span><span class="research-bar" style="--value: 75.39%" aria-hidden="true"></span><strong>75.39%</strong></li>
+            </ul>
+            <div class="research-chart-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          </figure>
+          <details class="research-result-details">
+            <summary>4B call rates and gains over matched random routing</summary>
+            <div class="research-result-table" tabindex="0" role="region" aria-label="GSM8K routing results">
+              <table>
+                <thead>
+                  <tr><th>Policy</th><th>4B calls</th><th>Answer accuracy</th><th>Gain vs. random (pp)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>1B only</td><td>0.00%</td><td>61.18%</td><td>—</td></tr>
+                  <tr><td>Raw Mean32 MLP</td><td>30.40%</td><td>75.18%</td><td>+5.19</td></tr>
+                  <tr><td>Raw Last MLP</td><td>31.68%</td><td>75.77%</td><td>+5.41</td></tr>
+                  <tr><td>Tuned SAE Last logistic</td><td>29.40%</td><td>75.39%</td><td>+5.78</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
           <p>The Raw Last MLP gains 14.59 percentage points over 1B alone, with a 95% paired bootstrap confidence interval of [12.60, 16.62] percentage points. On a 48-question online A100 timing experiment, its mean latency falls from 15.96 s to 10.19 s, and p95 from 54.70 s to 25.49 s, while median latency rises slightly.</p>
           <h3>Transfer to SVAMP</h3>
           <p>With the same frozen probes and thresholds, escalation falls to 1.74–4.66% and answer accuracy rises from 70.70% to 71.34–71.94%. Gains over matched random routing at the primary target are inconclusive.</p>
